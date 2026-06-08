@@ -1602,15 +1602,6 @@ class ChamberTab(QWidget):
 
                     safe_output_off("高压源", getattr(mgr, "hv_source", None))
 
-                    try:
-                        connected_sims = [sim for sim in getattr(mgr, "simulators", []) if getattr(sim, "is_connected", False)]
-                        if connected_sims:
-                            mgr.broadcast_output(False)
-                        else:
-                            logger.info("[老化引擎] 电池模拟器未连接，跳过广播关闭。")
-                    except Exception as e:
-                        logger.warning(f"[老化引擎] 电池模拟器广播关闭失败，已跳过：{e}")
-
                     safe_output_off("DUT供电电源", getattr(mgr, "dut_power", None))
                     safe_output_off("1# AFE供电电源", getattr(mgr, "afe_power_1", None))
                     safe_output_off("2# AFE供电电源", getattr(mgr, "afe_pwr_2", None))
@@ -2027,7 +2018,7 @@ if __name__ == "__main__":
     
     class StandaloneDeviceManager:
         def __init__(self):
-            # 这里默认使用高保真通讯模拟器，如果在车间接真实设备，可将 use_sim 设为 False 并传入真实 IP
+            # 这里默认使用高保真通讯仿真，如果在车间接真实设备，可将 use_sim 设为 False 并传入真实 IP
             self.chamber = ChamberController(ip="192.168.2.1", port=102)
             self.chamber.use_simulation = True # 默认开启仿真模式
             

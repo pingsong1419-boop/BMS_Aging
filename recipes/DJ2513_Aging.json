@@ -27,36 +27,6 @@
                     "fail_strategy": "失败停止"
                 },
                 {
-                    "name": "1# 电池模拟器 (Simulator 1)-快捷批量配置 (3.8V / 1000.0mA / OFF / Range:HIGH / CH:ALL) [同步]",
-                    "action": "快捷批量配置",
-                    "params": "3.8V / 1000.0mA / OFF / Range:HIGH / CH:ALL",
-                    "device": "1# 电池模拟器 (Simulator 1)",
-                    "type": "设置仪表",
-                    "is_judgment": false,
-                    "sync_exec": true,
-                    "fail_strategy": "失败停止"
-                },
-                {
-                    "name": "2# 电池模拟器 (Simulator 2)-快捷批量配置 (3.8V / 1000.0mA / OFF / Range:HIGH / CH:ALL) [同步]",
-                    "action": "快捷批量配置",
-                    "params": "3.8V / 1000.0mA / OFF / Range:HIGH / CH:ALL",
-                    "device": "2# 电池模拟器 (Simulator 2)",
-                    "type": "设置仪表",
-                    "is_judgment": false,
-                    "sync_exec": true,
-                    "fail_strategy": "失败停止"
-                },
-                {
-                    "name": "3# 电池模拟器 (Simulator 3)-快捷批量配置 (3.8V / 1000.0mA / OFF / Range:HIGH / CH:ALL) [同步]",
-                    "action": "快捷批量配置",
-                    "params": "3.8V / 1000.0mA / OFF / Range:HIGH / CH:ALL",
-                    "device": "3# 电池模拟器 (Simulator 3)",
-                    "type": "设置仪表",
-                    "is_judgment": false,
-                    "sync_exec": true,
-                    "fail_strategy": "失败停止"
-                },
-                {
                     "name": "等待 (Wait)-固定延时 (1000ms)",
                     "action": "固定延时",
                     "params": "1000ms",
@@ -5415,16 +5385,6 @@
             "target_board": "从机1",
             "sub_steps": [
                 {
-                    "name": "1# 电池模拟器 (Simulator 1)-快捷批量配置 (2.5V / 1000.0mA / ON / Range:HIGH / CH:ALL) [同步]",
-                    "action": "快捷批量配置",
-                    "params": "2.5V / 1000.0mA / ON / Range:HIGH / CH:ALL",
-                    "device": "1# 电池模拟器 (Simulator 1)",
-                    "type": "设置仪表",
-                    "is_judgment": false,
-                    "sync_exec": true,
-                    "fail_strategy": "失败停止"
-                },
-                {
                     "name": "等待 (Wait)-固定延时 (1500ms)",
                     "action": "固定延时",
                     "params": "1500ms",
@@ -5432,16 +5392,6 @@
                     "type": "等待",
                     "is_judgment": false,
                     "sync_exec": false,
-                    "fail_strategy": "失败停止"
-                },
-                {
-                    "name": "1# 电池模拟器 (Simulator 1)-回读数据 (读取电压) [同步]",
-                    "action": "回读数据",
-                    "params": "读取电压",
-                    "device": "1# 电池模拟器 (Simulator 1)",
-                    "type": "读取仪表",
-                    "is_judgment": true,
-                    "sync_exec": true,
                     "fail_strategy": "失败停止"
                 }
             ]
@@ -5461,16 +5411,6 @@
             "target_board": "从机2",
             "sub_steps": [
                 {
-                    "name": "2# 电池模拟器 (Simulator 2)-快捷批量配置 (2.5V / 1000.0mA / ON / Range:HIGH / CH:ALL) [同步]",
-                    "action": "快捷批量配置",
-                    "params": "2.5V / 1000.0mA / ON / Range:HIGH / CH:ALL",
-                    "device": "2# 电池模拟器 (Simulator 2)",
-                    "type": "设置仪表",
-                    "is_judgment": false,
-                    "sync_exec": true,
-                    "fail_strategy": "失败停止"
-                },
-                {
                     "name": "等待 (Wait)-固定延时 (1500ms)",
                     "action": "固定延时",
                     "params": "1500ms",
@@ -5478,16 +5418,6 @@
                     "type": "等待",
                     "is_judgment": false,
                     "sync_exec": null,
-                    "fail_strategy": "失败停止"
-                },
-                {
-                    "name": "2# 电池模拟器 (Simulator 2)-回读数据 (读取电压) [同步]",
-                    "action": "回读数据",
-                    "params": "读取电压",
-                    "device": "2# 电池模拟器 (Simulator 2)",
-                    "type": "读取仪表",
-                    "is_judgment": true,
-                    "sync_exec": true,
                     "fail_strategy": "失败停止"
                 }
             ]
@@ -5507,16 +5437,6 @@
             "target_board": "从机3",
             "sub_steps": [
                 {
-                    "name": "3# 电池模拟器 (Simulator 3)-快捷批量配置 (2.5V / 1000.0mA / ON / Range:HIGH / CH:ALL) [同步]",
-                    "action": "快捷批量配置",
-                    "params": "2.5V / 1000.0mA / ON / Range:HIGH / CH:ALL",
-                    "device": "3# 电池模拟器 (Simulator 3)",
-                    "type": "设置仪表",
-                    "is_judgment": false,
-                    "sync_exec": true,
-                    "fail_strategy": "失败停止"
-                },
-                {
                     "name": "等待 (Wait)-固定延时 (1500ms)",
                     "action": "固定延时",
                     "params": "1500ms",
@@ -5524,16 +5444,6 @@
                     "type": "等待",
                     "is_judgment": false,
                     "sync_exec": null,
-                    "fail_strategy": "失败停止"
-                },
-                {
-                    "name": "3# 电池模拟器 (Simulator 3)-回读数据 (读取电压) [同步]",
-                    "action": "回读数据",
-                    "params": "读取电压",
-                    "device": "3# 电池模拟器 (Simulator 3)",
-                    "type": "读取仪表",
-                    "is_judgment": true,
-                    "sync_exec": true,
                     "fail_strategy": "失败停止"
                 }
             ]
@@ -12243,16 +12153,6 @@
             "target_board": "从机1",
             "sub_steps": [
                 {
-                    "name": "1# 电池模拟器 (Simulator 1)-快捷批量配置 (0.0V / 1000.0mA / OFF / Range:HIGH / CH:ALL) [同步]",
-                    "action": "快捷批量配置",
-                    "params": "0.0V / 1000.0mA / OFF / Range:HIGH / CH:ALL",
-                    "device": "1# 电池模拟器 (Simulator 1)",
-                    "type": "设置仪表",
-                    "is_judgment": false,
-                    "sync_exec": true,
-                    "fail_strategy": "失败停止"
-                },
-                {
                     "name": "等待 (Wait)-固定延时 (2500ms)",
                     "action": "固定延时",
                     "params": "2500ms",
@@ -12261,16 +12161,6 @@
                     "is_judgment": false,
                     "sync_exec": false,
                     "fail_strategy": "失败停止"
-                },
-                {
-                    "name": "1# 电池模拟器 (Simulator 1)-回读数据 (读取电压) [同步]",
-                    "action": "回读数据",
-                    "params": "读取电压",
-                    "device": "1# 电池模拟器 (Simulator 1)",
-                    "type": "读取仪表",
-                    "is_judgment": true,
-                    "sync_exec": true,
-                    "fail_strategy": "重试3次"
                 },
                 {
                     "name": "等待 (Wait)-固定延时 (100ms)",
@@ -12299,16 +12189,6 @@
             "target_board": "从机2",
             "sub_steps": [
                 {
-                    "name": "2# 电池模拟器 (Simulator 2)-快捷批量配置 (0.0V / 1000.0mA / OFF / Range:HIGH / CH:ALL) [同步]",
-                    "action": "快捷批量配置",
-                    "params": "0.0V / 1000.0mA / OFF / Range:HIGH / CH:ALL",
-                    "device": "2# 电池模拟器 (Simulator 2)",
-                    "type": "设置仪表",
-                    "is_judgment": false,
-                    "sync_exec": true,
-                    "fail_strategy": "失败停止"
-                },
-                {
                     "name": "等待 (Wait)-固定延时 (2500ms)",
                     "action": "固定延时",
                     "params": "2500ms",
@@ -12317,16 +12197,6 @@
                     "is_judgment": false,
                     "sync_exec": false,
                     "fail_strategy": "失败停止"
-                },
-                {
-                    "name": "2# 电池模拟器 (Simulator 2)-回读数据 (读取电压) [同步]",
-                    "action": "回读数据",
-                    "params": "读取电压",
-                    "device": "2# 电池模拟器 (Simulator 2)",
-                    "type": "读取仪表",
-                    "is_judgment": true,
-                    "sync_exec": true,
-                    "fail_strategy": "重试3次"
                 },
                 {
                     "name": "等待 (Wait)-固定延时 (100ms)",
@@ -12355,16 +12225,6 @@
             "target_board": "从机3",
             "sub_steps": [
                 {
-                    "name": "3# 电池模拟器 (Simulator 3)-快捷批量配置 (0.0V / 1000.0mA / OFF / Range:HIGH / CH:ALL) [同步]",
-                    "action": "快捷批量配置",
-                    "params": "0.0V / 1000.0mA / OFF / Range:HIGH / CH:ALL",
-                    "device": "3# 电池模拟器 (Simulator 3)",
-                    "type": "设置仪表",
-                    "is_judgment": false,
-                    "sync_exec": true,
-                    "fail_strategy": "失败停止"
-                },
-                {
                     "name": "等待 (Wait)-固定延时 (2000ms)",
                     "action": "固定延时",
                     "params": "2000ms",
@@ -12373,16 +12233,6 @@
                     "is_judgment": false,
                     "sync_exec": false,
                     "fail_strategy": "失败停止"
-                },
-                {
-                    "name": "3# 电池模拟器 (Simulator 3)-回读数据 (读取电压) [同步]",
-                    "action": "回读数据",
-                    "params": "读取电压",
-                    "device": "3# 电池模拟器 (Simulator 3)",
-                    "type": "读取仪表",
-                    "is_judgment": true,
-                    "sync_exec": true,
-                    "fail_strategy": "重试3次"
                 },
                 {
                     "name": "等待 (Wait)-固定延时 (100ms)",

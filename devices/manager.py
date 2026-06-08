@@ -1,4 +1,3 @@
-from .lingtu_66100 import Lingtu66100
 from .ngi_n3618 import NGIN3618
 from .afe_power_ru36 import AFEPowerRU36
 from .mainboard_power_ru60 import MainboardPowerRU60
@@ -13,11 +12,10 @@ from .chamber_driver import ChamberController
 class DeviceManager:
     """
     设备驱动统一管理类 (单例模式)
-    负责解耦和管理所有的硬件仪器：电池模拟器、高压源、AFE电源、主机电源、CAN等。
+    负责解耦和管理所有的硬件仪器：、高压源、AFE电源、主机电源、CAN等。
     """
     def __init__(self, db_manager=None):
         self.db_manager = db_manager
-        self.simulators = []
         self.hv_source = None
         self.afe_power_1 = None
         self.afe_pwr_2 = None
@@ -41,22 +39,7 @@ class DeviceManager:
         if self.db_manager:
             cfg = self.db_manager.load_sys_config() or {}
 
-        # 1. 模拟电池
-        sim1_ip = cfg.get("sim1_ip", "192.168.1.210")
-        sim1_port = int(cfg.get("sim1_port", 5025))
-        sim2_ip = cfg.get("sim2_ip", "192.168.1.211")
-        sim2_port = int(cfg.get("sim2_port", 5025))
-        sim3_ip = cfg.get("sim3_ip", "192.168.1.212")
-        sim3_port = int(cfg.get("sim3_port", 5025))
-        
-        self.simulators = [
-            Lingtu66100(sim1_ip, sim1_port, max_channels=18),
-            Lingtu66100(sim2_ip, sim2_port, max_channels=18),
-            Lingtu66100(sim3_ip, sim3_port, max_channels=18)
-        ]
-        # BUG-11修复: 删除后台线程connect，避免与init_all_devices的串行connect产生竞态
-
-        # 2. NGI 高压源
+        # Removed device support.
         hv_ip = cfg.get("hv_ip", "192.168.1.190")
         hv_port = int(cfg.get("hv_port", 7000))
         self.hv_source = NGIN3618(hv_ip, hv_port)
@@ -112,82 +95,41 @@ class DeviceManager:
             ip = db_ips.get(i) or f"{base_ip}{start_suffix + i - 1}"
             self.boards[i] = ControlBoard(ip, i)
 
-    def _get_sim_and_ch(self, global_ch: int):
-        """
-        根据全局通道号 (1-48) 自动路由到具体的物理设备和物理通道
-        """
-        unit_index = (global_ch - 1) // 18
-        local_ch = (global_ch - 1) % 18 + 1
-        
-        if unit_index < len(self.simulators):
-            return self.simulators[unit_index], local_ch
-        return None, None
-
     def set_voltage(self, global_ch: int, voltage: float, logger=None):
-        sim, ch = self._get_sim_and_ch(global_ch)
-        if sim: return sim.set_voltage(ch, voltage, logger)
-        if logger: logger(f"错误: 找不到通道 {global_ch} 对应的模拟器")
+        if logger: logger("Removed device support.")
         return False
 
     def set_current(self, global_ch: int, current: float, logger=None):
-        sim, ch = self._get_sim_and_ch(global_ch)
-        if sim: return sim.set_current_limit(ch, current, logger)
-        if logger: logger(f"错误: 找不到通道 {global_ch} 对应的模拟器")
+        if logger: logger("Removed device support.")
         return False
 
     def output_control(self, global_ch: int, state: bool, logger=None):
-        sim, ch = self._get_sim_and_ch(global_ch)
-        if sim: return sim.output_control(ch, state, logger)
-        if logger: logger(f"错误: 找不到通道 {global_ch} 对应的模拟器")
+        if logger: logger("Removed device support.")
         return False
 
     def measure_voltage(self, global_ch: int, logger=None) -> float:
-        sim, ch = self._get_sim_and_ch(global_ch)
-        if sim: return sim.measure_voltage(ch, logger)
-        if logger: logger(f"错误: 找不到通道 {global_ch} 对应的模拟器")
+        if logger: logger("Removed device support.")
         return -1.0
 
     def measure_current(self, global_ch: int, logger=None) -> float:
-        sim, ch = self._get_sim_and_ch(global_ch)
-        if sim: return sim.measure_current(ch, logger)
-        if logger: logger(f"错误: 找不到通道 {global_ch} 对应的模拟器")
+        if logger: logger("Removed device support.")
         return -1.0
 
     def broadcast_voltage(self, voltage: float, logger=None) -> bool:
-        """全系统广播设置电压：对所有模拟器的 1-18 通道执行设置"""
-        if logger: logger(f"[*] 全系统同步设置电压: {voltage}V")
-        success = True
-        for i, sim in enumerate(self.simulators):
-            if sim.is_connected:
-                if not sim.set_voltage(0, voltage): success = False
-        return success
+        if logger: logger("Removed device support.")
+        return False
 
     def broadcast_current(self, current: float, logger=None) -> bool:
-        """全系统广播设置电流：对所有模拟器的 1-18 通道执行设置"""
-        if logger: logger(f"[*] 全系统同步设置电流限制: {current}A")
-        success = True
-        for i, sim in enumerate(self.simulators):
-            if sim.is_connected:
-                if not sim.set_current_limit(0, current): success = False
-        return success
+        if logger: logger("Removed device support.")
+        return False
 
     def broadcast_range(self, range_str: str, logger=None) -> bool:
-        """全系统广播设置量程: HIGH / LOW"""
-        if logger: logger(f"[*] 全系统同步设置量程: {range_str}")
-        success = True
-        for i, sim in enumerate(self.simulators):
-            if sim.is_connected:
-                if not sim.set_range(0, range_str): success = False
-        return success
+        if logger: logger("Removed device support.")
+        return False
 
     def broadcast_output(self, state: bool, logger=None) -> bool:
-        """全系统广播输出控制"""
-        if logger: logger(f"[*] 全系统同步输出控制: {'开启' if state else '关闭'}")
-        success = True
-        for i, sim in enumerate(self.simulators):
-            if sim.is_connected:
-                if not sim.output_control(0, state): success = False
-        return success
+        if logger: logger("Removed device support.")
+        return True
 
     def init_all_devices(self, logger=None):
         """
@@ -228,13 +170,6 @@ class DeviceManager:
             self.ctrl_board_power.connect()
             if logger: logger(f"[*] 控制板主电源 状态: {'已联机' if self.ctrl_board_power.is_connected else '离线'}")
         
-        # 3. 电池模拟器初始化
-        sim_conn_count = 0
-        for sim in self.simulators:
-            if sim.connect():
-                sim_conn_count += 1
-        if logger: logger(f"[*] 电池模拟器 状态: {sim_conn_count} / {len(self.simulators)} 已联机")
-            
         # 4. [关键] 功能板上电与 Easy320 分级上电逻辑
         power_ok = False
         if self.ctrl_board_power and self.ctrl_board_power.is_connected:
@@ -322,8 +257,6 @@ class DeviceManager:
         if self.easy320: add_status("Easy320 继电器", self.easy320)
         if self.chamber: add_status("高低温老化箱", self.chamber)
         
-        for i, sim in enumerate(self.simulators):
-            add_status(f"{i+1}# 电池模拟器 (18CH)", sim)
             
         return status_list
 
@@ -362,10 +295,6 @@ class DeviceManager:
             try: self.ca550.disconnect()
             except: pass
             
-        # 释放所有电池模拟器
-        for sim in getattr(self, "simulators", []):
-            try: sim.disconnect()
-            except: pass
             
         print("[DeviceManager] 所有硬件设备通讯句柄已安全释放")
 

@@ -6,7 +6,6 @@ from ui.tabs.overview_tab import OverviewTab
 from ui.tabs.config_tab import ConfigTab
 from ui.tabs.hardware_tab import HardwareTab
 from ui.tabs.debug_tab import DebugTab
-from ui.tabs.simulator_tab import SimulatorTab
 from ui.tabs.hv_tab import HVSourceTab
 from ui.tabs.afe_tab import AFEPowerTab
 from ui.tabs.mainboard_power_tab import MainboardPowerTab
@@ -106,9 +105,6 @@ class MainWindow(QMainWindow):
 
         # --- 将各硬件调试页加入到调试中心 (Sub-Tabs) ---
         
-        # 模拟器控制
-        self.tab_simulator = SimulatorTab(self.device_manager)
-        self.tab_debug_center.add_debug_tab(self.tab_simulator, "电池模拟器控制")
 
         # NGI 高压源
         self.tab_hv = HVSourceTab(self.device_manager)

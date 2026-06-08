@@ -84,7 +84,7 @@ class StepDialog(QDialog):
         
         # 二级分类 (仅在设备操作下有效)
         self.sub_category_combo = QComboBox()
-        self.sub_category_combo.addItems(["AFE", "继电器", "高压源", "模拟电池", "校准源", "直流源"])
+        self.sub_category_combo.addItems(["AFE", "继电器", "高压源", "校准源", "直流源"])
         top_layout.addRow("二级分类:", self.sub_category_combo)
         
         self.device_combo = QComboBox()
@@ -258,26 +258,7 @@ class StepDialog(QDialog):
         
         self.param_stack.addWidget(self.page_ca550) # 5
 
-        # --- 页面 6: 电池模拟器快捷批量配置 (LabVIEW 风格) ---
-        self.page_sim_batch = QWidget()
-        sim_batch_layout = QFormLayout(self.page_sim_batch)
-        self.sim_batch_volt = QDoubleSpinBox()
-        self.sim_batch_volt.setRange(0, 15); self.sim_batch_volt.setDecimals(3); self.sim_batch_volt.setValue(3.800)
-        self.sim_batch_curr = QDoubleSpinBox()
-        self.sim_batch_curr.setRange(0, 5000); self.sim_batch_curr.setDecimals(1); self.sim_batch_curr.setValue(1000.0)
-        self.sim_batch_curr.setSuffix(" mA")
-        self.sim_batch_output = QComboBox()
-        self.sim_batch_output.addItems(["ON", "OFF"])
-        self.sim_batch_range = QComboBox()
-        self.sim_batch_range.addItems(["HIGH (大量程)", "LOW (小量程)"])
-        self.sim_batch_channels = QLineEdit("ALL")
-        
-        sim_batch_layout.addRow("设定电压 (V):", self.sim_batch_volt)
-        sim_batch_layout.addRow("设定电流 (mA):", self.sim_batch_curr)
-        sim_batch_layout.addRow("输出状态:", self.sim_batch_output)
-        sim_batch_layout.addRow("量程范围:", self.sim_batch_range)
-        sim_batch_layout.addRow("作用通道:", self.sim_batch_channels)
-        self.param_stack.addWidget(self.page_sim_batch) # 6
+        self.param_stack.addWidget(QWidget()) # 6 removed
 
         # --- 页面 7: 3.5H EOL 协议 ---
         self.page_eol = QWidget()
@@ -738,7 +719,6 @@ class StepDialog(QDialog):
                 if "AFE" in device: sub_cat = "AFE"
                 elif "继电器" in device or "Aging Board" in device or "Easy320" in device: sub_cat = "继电器"
                 elif "HV Source" in device or "高压" in device: sub_cat = "高压源"
-                elif "Simulator" in device or "模拟" in device: sub_cat = "模拟电池"
                 elif "CA550" in device or "校准" in device: sub_cat = "校准源"
                 elif "Power" in device or "电源" in device: sub_cat = "直流源"
                 
@@ -938,7 +918,7 @@ class StepDialog(QDialog):
         self.device_combo.clear()
         
         if category == "设备操作":
-            self.sub_category_combo.addItems(["AFE", "直流源", "高压源", "模拟电池", "继电器", "校准源"])
+            self.sub_category_combo.addItems(["AFE", "直流源", "高压源", "继电器", "校准源"])
         elif category == "报文交互":
             self.device_combo.addItems(["CAN 交互"])
         elif category == "三方协议":
@@ -966,8 +946,6 @@ class StepDialog(QDialog):
             self.device_combo.addItems(["Easy320 继电器 (Easy320)", "老化功能板继电器 (Aging Board)"])
         elif sub_cat == "高压源":
             self.device_combo.addItems(["NGI 高压源 (HV Source)"])
-        elif sub_cat == "模拟电池":
-            self.device_combo.addItems(["1# 电池模拟器 (Simulator 1)", "2# 电池模拟器 (Simulator 2)", "3# 电池模拟器 (Simulator 3)"])
         elif sub_cat == "校准源":
             self.device_combo.addItems(["CA550 校准仪 (CA550)"])
         elif sub_cat == "直流源":
@@ -1003,11 +981,8 @@ class StepDialog(QDialog):
             self.action_combo.addItems(["闭合勾选通道", "断开勾选通道", "全部断开"])
         elif "CA550" in device_text:
             self.action_combo.addItems(["参数设置", "数据回读"])
-        else: # 电源类
-            if "Simulator" in device_text:
-                self.action_combo.addItems(["快捷批量配置", "回读数据"])
-            else:
-                self.action_combo.addItems(["设置参数", "回读数据"])
+        else:
+            self.action_combo.addItems(["????"])
         
         if not self.is_loading:
             category = self.category_combo.currentText()
@@ -1070,39 +1045,32 @@ class StepDialog(QDialog):
             else:
                 self.param_stack.setCurrentIndex(-1)
         elif "设置参数" in action or "快捷批量配置" in action:
-            if "Simulator" in device:
-                self.param_stack.setCurrentIndex(6)
-            else:
-                self.param_stack.setCurrentIndex(0)
-                # 动态调整范围
-                if "AFE" in device:
-                    self.i_volt.setRange(0, 100)
-                    # 2# 和 3# AFE 电源电流限制为 12A，1# 为 36A
-                    if "2#" in device or "3#" in device:
-                        self.i_curr.setRange(0, 12)
-                    else:
-                        self.i_curr.setRange(0, 36)
-                    self.i_curr.setSuffix(" A")
-                elif "control power" in device.lower() or "控制板" in device:
-                    self.i_volt.setRange(0, 30)
-                    self.i_curr.setRange(0, 40)
-                    self.i_curr.setSuffix(" A")
-                elif "主机板" in device or "Main Power" in device:
-                    self.i_volt.setRange(0, 30)
-                    self.i_curr.setRange(0, 200)
-                    self.i_curr.setSuffix(" A")
-                elif "控制板" in device or "Control Power" in device:
-                    self.i_volt.setRange(0, 30)
-                    self.i_curr.setRange(0, 40)
-                    self.i_curr.setSuffix(" A")
-                elif "Simulator" in device: # 虽然现在模拟器用Page 6，但以防万一Page 0也被选中
-                    self.i_volt.setRange(0, 15)
-                    self.i_curr.setRange(0, 5)
-                    self.i_curr.setSuffix(" A")
-                else: # NGI 或其它
-                    self.i_volt.setRange(0, 1000)
-                    self.i_curr.setRange(0, 500)
-                    self.i_curr.setSuffix(" A")
+            self.param_stack.setCurrentIndex(0)
+            # 动态调整范围
+            if "AFE" in device:
+                self.i_volt.setRange(0, 100)
+                # 2# 和 3# AFE 电源电流限制为 12A，1# 为 36A
+                if "2#" in device or "3#" in device:
+                    self.i_curr.setRange(0, 12)
+                else:
+                    self.i_curr.setRange(0, 36)
+                self.i_curr.setSuffix(" A")
+            elif "control power" in device.lower() or "控制板" in device:
+                self.i_volt.setRange(0, 30)
+                self.i_curr.setRange(0, 40)
+                self.i_curr.setSuffix(" A")
+            elif "主机板" in device or "Main Power" in device:
+                self.i_volt.setRange(0, 30)
+                self.i_curr.setRange(0, 200)
+                self.i_curr.setSuffix(" A")
+            elif "控制板" in device or "Control Power" in device:
+                self.i_volt.setRange(0, 30)
+                self.i_curr.setRange(0, 40)
+                self.i_curr.setSuffix(" A")
+            else: # NGI 或其它
+                self.i_volt.setRange(0, 1000)
+                self.i_curr.setRange(0, 500)
+                self.i_curr.setSuffix(" A")
         elif "回读" in action or "读取数据" in action:
             self.param_stack.setCurrentIndex(3)
         else: # 全局操作等
@@ -1222,12 +1190,6 @@ class StepDialog(QDialog):
             params.append(f"Val:{self.ca_val.value()}")
             params.append(f"Range:{self.ca_range.currentText()}")
             params.append(f"Output:{self.ca_output_state.currentText()}")
-        elif idx == 6: # 模拟器批量页面
-            params.append(f"{self.sim_batch_volt.value()}V")
-            params.append(f"{self.sim_batch_curr.value()}mA")
-            params.append(f"{self.sim_batch_output.currentText()}")
-            params.append(f"Range:{self.sim_batch_range.currentText().split(' ')[0]}")
-            params.append(f"CH:{self.sim_batch_channels.text()}")
         elif "全部" in action:
             if "开启" in action: params.append("开启")
             elif "关闭" in action: params.append("关闭")

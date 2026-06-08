@@ -59,7 +59,6 @@ class MockDeviceManager:
         self.dut_power = _make_mock_power()
         self.ctrl_board_power = _make_mock_power()
         self.hv_source = _make_mock_power()
-        self.simulators = [_make_mock_sim() for _ in range(3)]
         self.boards = {i: _make_mock_board() for i in range(1, 49)}
         self.easy320 = type('MockEasy', (), {
             'write_relay': lambda *a, **k: True,
@@ -76,14 +75,6 @@ class MockDeviceManager:
             'is_connected': True,
             'port': 'MOCK',
         })()
-
-    def _get_sim_and_ch(self, global_ch: int):
-        """路由到虚拟模拟器"""
-        unit_index = (global_ch - 1) // 18
-        local_ch = (global_ch - 1) % 18 + 1
-        if unit_index < len(self.simulators):
-            return self.simulators[unit_index], local_ch
-        return None, None
 
     def set_voltage(self, global_ch, voltage, logger=None):
         if logger: logger(f"[仿真] 设置通道 {global_ch} 电压为 {voltage}V")

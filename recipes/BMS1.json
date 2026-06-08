@@ -14,16 +14,6 @@
             "exec_mode": "并行执行",
             "sub_steps": [
                 {
-                    "name": "1# 电池模拟器 (Simulator 1)-快捷批量配置 (3.8V / 1000.0mA / ON / Range:HIGH / CH:ALL) [同步]",
-                    "action": "快捷批量配置",
-                    "params": "3.8V / 1000.0mA / ON / Range:HIGH / CH:ALL",
-                    "device": "1# 电池模拟器 (Simulator 1)",
-                    "type": "设置仪表",
-                    "is_judgment": false,
-                    "sync_exec": true,
-                    "fail_strategy": "失败停止"
-                },
-                {
                     "name": "等待 (Wait)-固定延时 (2000ms)",
                     "action": "固定延时",
                     "params": "2000ms",
@@ -46,16 +36,6 @@
             "unit": "NULL",
             "exec_mode": "并行执行",
             "sub_steps": [
-                {
-                    "name": "1# 电池模拟器 (Simulator 1)-快捷批量配置 (3.8V / 1000.0mA / OFF / Range:HIGH / CH:ALL) [同步]",
-                    "action": "快捷批量配置",
-                    "params": "3.8V / 1000.0mA / OFF / Range:HIGH / CH:ALL",
-                    "device": "1# 电池模拟器 (Simulator 1)",
-                    "type": "设置仪表",
-                    "is_judgment": false,
-                    "sync_exec": true,
-                    "fail_strategy": "失败停止"
-                },
                 {
                     "name": "等待 (Wait)-固定延时 (2000ms)",
                     "action": "固定延时",
@@ -80,16 +60,6 @@
             "exec_mode": "并行执行",
             "sub_steps": [
                 {
-                    "name": "2# 电池模拟器 (Simulator 2)-快捷批量配置 (3.8V / 1000.0mA / ON / Range:HIGH / CH:ALL) [同步]",
-                    "action": "快捷批量配置",
-                    "params": "3.8V / 1000.0mA / ON / Range:HIGH / CH:ALL",
-                    "device": "2# 电池模拟器 (Simulator 2)",
-                    "type": "设置仪表",
-                    "is_judgment": false,
-                    "sync_exec": true,
-                    "fail_strategy": "失败停止"
-                },
-                {
                     "name": "等待 (Wait)-固定延时 (2000ms)",
                     "action": "固定延时",
                     "params": "2000ms",
@@ -112,16 +82,6 @@
             "unit": "NULL",
             "exec_mode": "并行执行",
             "sub_steps": [
-                {
-                    "name": "2# 电池模拟器 (Simulator 2)-快捷批量配置 (3.8V / 1000.0mA / OFF / Range:HIGH / CH:ALL) [同步]",
-                    "action": "快捷批量配置",
-                    "params": "3.8V / 1000.0mA / OFF / Range:HIGH / CH:ALL",
-                    "device": "2# 电池模拟器 (Simulator 2)",
-                    "type": "设置仪表",
-                    "is_judgment": false,
-                    "sync_exec": true,
-                    "fail_strategy": "失败停止"
-                },
                 {
                     "name": "等待 (Wait)-固定延时 (2000ms)",
                     "action": "固定延时",
@@ -146,16 +106,6 @@
             "exec_mode": "并行执行",
             "sub_steps": [
                 {
-                    "name": "3# 电池模拟器 (Simulator 3)-快捷批量配置 (3.8V / 1000.0mA / ON / Range:HIGH / CH:ALL) [同步]",
-                    "action": "快捷批量配置",
-                    "params": "3.8V / 1000.0mA / ON / Range:HIGH / CH:ALL",
-                    "device": "3# 电池模拟器 (Simulator 3)",
-                    "type": "设置仪表",
-                    "is_judgment": false,
-                    "sync_exec": true,
-                    "fail_strategy": "失败停止"
-                },
-                {
                     "name": "等待 (Wait)-固定延时 (2000ms)",
                     "action": "固定延时",
                     "params": "2000ms",
@@ -178,16 +128,6 @@
             "unit": "NULL",
             "exec_mode": "并行执行",
             "sub_steps": [
-                {
-                    "name": "3# 电池模拟器 (Simulator 3)-快捷批量配置 (3.8V / 1000.0mA / OFF / Range:HIGH / CH:ALL) [同步]",
-                    "action": "快捷批量配置",
-                    "params": "3.8V / 1000.0mA / OFF / Range:HIGH / CH:ALL",
-                    "device": "3# 电池模拟器 (Simulator 3)",
-                    "type": "设置仪表",
-                    "is_judgment": false,
-                    "sync_exec": true,
-                    "fail_strategy": "失败停止"
-                },
                 {
                     "name": "等待 (Wait)-固定延时 (2000ms)",
                     "action": "固定延时",
