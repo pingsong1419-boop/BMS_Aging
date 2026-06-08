@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+.env
+.pytest_cache/
+.vscode/
+.idea/
+*.log
+*.pen
+scratch/
+dist/
+build/
+*.spec
+# Runtime output
+logs/
+reports/
+deploy/
+*.db
+*.sqlite
+*.sqlite3
+*.xtml
+data/last_scan_barcodes.json
